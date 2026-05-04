@@ -12,11 +12,14 @@ export default function PageHeader({
       
       {/* Left Section: Title & Breadcrumb */}
       <div>
-        <h1 className="text-2xl md:text-3xl font-bold text-[#2c3619] tracking-tight">
+        <h1 
+          className="text-2xl md:text-3xl font-bold text-[#2B2420] tracking-tight"
+          style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}
+        >
           {title}
         </h1>
 
-        <div className="flex items-center flex-wrap gap-2 text-sm mt-2">
+        <div className="flex items-center flex-wrap gap-2 text-sm mt-2 font-medium">
           {Array.isArray(breadcrumb) ? (
             breadcrumb.map((item, index) => {
               const isLast = index === breadcrumb.length - 1;
@@ -25,20 +28,20 @@ export default function PageHeader({
                   <span
                     className={`transition-colors ${
                       isLast
-                        ? "text-[#879b54] font-semibold" // Warna hijau untuk halaman saat ini
-                        : "text-gray-500 hover:text-gray-700 cursor-pointer"
+                        ? "text-[#A67C52] font-bold" // Warna aksen emas/coklat terang untuk halaman saat ini
+                        : "text-[#8A817A] hover:text-[#2B2420] cursor-pointer"
                     }`}
                   >
                     {item}
                   </span>
                   {!isLast && (
-                    <FaChevronRight className="text-[10px] text-gray-400 mt-[1px]" />
+                    <FaChevronRight className="text-[10px] text-[#D4CFC9] mt-[1px]" />
                   )}
                 </span>
               );
             })
           ) : (
-            <span className="text-gray-500">{breadcrumb}</span>
+            <span className="text-[#8A817A]">{breadcrumb}</span>
           )}
         </div>
       </div>
@@ -50,7 +53,7 @@ export default function PageHeader({
         ) : onAdd ? (
           <button
             onClick={onAdd}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#879b54] hover:bg-[#738645] text-white px-5 py-2.5 rounded-xl shadow-sm shadow-[#879b54]/30 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#879b54] transition-all duration-200 active:scale-[0.98] font-medium text-sm"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#79553D] hover:bg-[#614330] text-white px-5 py-2.5 rounded-xl shadow-sm shadow-[#79553D]/30 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#79553D] transition-all duration-200 active:scale-[0.98] font-bold text-sm"
           >
             <FaPlus className="text-xs" />
             {addLabel || "Add New"}

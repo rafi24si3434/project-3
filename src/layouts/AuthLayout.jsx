@@ -2,71 +2,56 @@ import { Outlet } from "react-router-dom";
 
 export default function AuthLayout() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#E8EDDF] p-4 font-sans">
+    <div className="min-h-screen relative flex items-center justify-center bg-[#F4F1ED] p-4 sm:p-8 font-sans selection:bg-[#79553D] selection:text-white">
       
-      {/* Container Card Lebar */}
-      <div className="flex w-full max-w-5xl bg-white rounded-[2rem] shadow-2xl overflow-hidden min-h-[600px]">
+      {/* =========================================
+          BACKGROUND DECORATION (Modern Top Block)
+          ========================================= */}
+      <div className="absolute top-0 left-0 w-full h-[45%] md:h-[50%] bg-[#2B2420] rounded-b-[2.5rem] md:rounded-b-[4rem] shadow-lg overflow-hidden">
+        {/* Abstract glowing accents inside the dark block */}
+        <div className="absolute top-[-20%] left-[-10%] w-64 h-64 bg-[#4A3B32] rounded-full blur-[80px] opacity-70"></div>
+        <div className="absolute top-10 right-[-5%] w-72 h-72 bg-[#A67C52] rounded-full blur-[100px] opacity-30"></div>
+      </div>
+
+      {/* =========================================
+          MAIN AUTHENTICATION CARD
+          ========================================= */}
+      <div className="relative z-10 w-full max-w-md bg-white rounded-[2rem] shadow-[0_20px_40px_-15px_rgba(43,36,32,0.2)] border border-[#E8E2DD]/60 overflow-hidden">
         
-        {/* =========================================
-            LEFT SIDE: BRANDING (Murni CSS, Tanpa Foto Background)
-            ========================================= */}
-        <div className="hidden md:flex flex-col justify-between w-1/2 bg-[#2c3619] p-12 text-white relative overflow-hidden">
-          {/* Aksen bulatan dekoratif (murni CSS) */}
-          <div className="absolute top-[-10%] left-[-10%] w-64 h-64 bg-[#364322] rounded-full blur-3xl opacity-50"></div>
-          <div className="absolute bottom-[-10%] right-[-10%] w-80 h-80 bg-[#1f2612] rounded-full blur-3xl opacity-50"></div>
-
-          {/* Logo & Brand Kiri Atas */}
-          <div className="relative z-10 flex items-center gap-3">
+        {/* Branding Header (Inside the card) */}
+        <div className="flex flex-col items-center justify-center pt-10 pb-6 px-8 bg-[#FAFAFA] border-b border-[#F4F1ED]">
+          <div className="relative mb-4">
+            <div className="absolute inset-0 bg-[#A67C52] blur-xl opacity-20 rounded-full"></div>
             <img 
               src="/img/logo.png" 
-              alt="BloomBites Logo" 
-              className="w-20 h-20 object-contain" 
+              alt="TimberCraft Logo" 
+              className="relative w-16 h-16 object-contain drop-shadow-sm" 
             />
-            <h1 className="text-3xl font-extrabold tracking-tight">
-              BloomBites<span className="text-[#879b54]"> Cafe</span>
-            </h1>
           </div>
           
-          {/* Teks Sambutan Tengah */}
-          <div className="relative z-10 space-y-6">
-            <h2 className="text-4xl lg:text-5xl font-bold leading-tight">
-              Welcome to <br/>
-              <span className="text-[#879b54]">Admin Portal</span>
-            </h2>
-            <p className="text-[#c3ce9e] text-lg font-light max-w-sm leading-relaxed">
-              Manage your orders, menu, and customers efficiently in one seamless dashboard.
-            </p>
-          </div>
-
-          {/* Copyright Kiri Bawah */}
-          <div className="relative z-10 text-sm text-[#879b54] font-medium tracking-wide">
-            © 2025 BloomBites Cafe
-          </div>
+          <h1 
+            className="text-3xl font-bold text-[#2B2420] tracking-tight"
+            style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}
+          >
+            Timber<span className="text-[#A67C52]">Craft</span>
+          </h1>
+          <p className="text-sm text-[#8A817A] mt-1.5 font-medium tracking-wide uppercase text-center">
+            Admin Portal
+          </p>
         </div>
 
-        {/* =========================================
-            RIGHT SIDE: FORM AREA (Outlet)
-            ========================================= */}
-        <div className="w-full md:w-1/2 p-8 sm:p-12 lg:p-16 flex flex-col justify-center bg-white">
-          
-          {/* Logo untuk Mobile (Hanya muncul jika di HP) */}
-          <div className="md:hidden flex flex-col items-center justify-center mb-10 gap-3">
-            <img 
-              src="/img/logo.png" 
-              alt="BloomBites Logo" 
-              className="w-16 h-16 object-contain" 
-            />
-            <h1 className="text-3xl font-extrabold text-[#2c3619]">
-              BloomBites<span className="text-[#879b54]"> Cafe</span>
-            </h1>
-          </div>
-
-          {/* Area Render untuk Login / Register / Forgot */}
-          <div className="w-full max-w-md mx-auto">
-            <Outlet />
-          </div>
-
+        {/* Dynamic Form Area (Login/Register/Forgot) */}
+        <div className="p-8 sm:p-10">
+          <Outlet />
         </div>
+        
+        {/* Footer */}
+        <div className="pb-8 text-center bg-white">
+          <p className="text-xs text-[#A67C52]/70 font-semibold tracking-wider">
+            © 2026 TIMBERCRAFT
+          </p>
+        </div>
+
       </div>
     </div>
   );

@@ -19,10 +19,10 @@ export default function ErrorPage({
   };
 
   return (
-    <div className="flex relative items-center justify-center min-h-[80vh] px-6 overflow-hidden">
+    <div className="flex relative items-center justify-center min-h-[80vh] px-6 overflow-hidden animate-in fade-in zoom-in-95 duration-300">
       
       {/* Efek Glow Latar Belakang */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#879b54]/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-[#A67C52]/15 rounded-full blur-[80px] pointer-events-none"></div>
 
       <div className="relative text-center max-w-md z-10 flex flex-col items-center">
         
@@ -31,35 +31,43 @@ export default function ErrorPage({
           <img
             src={image}
             alt={`error-${code}`}
-            className="w-48 sm:w-56 object-contain drop-shadow-sm mb-8 animate-fade-in"
+            className="w-48 sm:w-56 object-contain drop-shadow-md mb-8 animate-in slide-in-from-bottom-4 duration-500"
           />
         )}
 
         {/* Tipografi Kode Error yang Elegan */}
         {!image && (
-          <div className="relative mb-4">
-            <h1 className="text-[6rem] sm:text-[8rem] font-black text-[#879b54]/20 leading-none tracking-tighter select-none">
+          <div 
+            className="relative mb-4"
+            style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}
+          >
+            {/* Bayangan Angka Raksasa di Belakang */}
+            <h1 className="text-[6rem] sm:text-[8rem] font-black text-[#A67C52]/20 leading-none tracking-tighter select-none">
               {code}
             </h1>
-            <div className="absolute inset-0 flex items-center justify-center text-4xl sm:text-5xl font-bold text-[#2c3619]">
+            {/* Angka Utama di Depan */}
+            <div className="absolute inset-0 flex items-center justify-center text-4xl sm:text-5xl font-bold text-[#2B2420]">
               {code}
             </div>
           </div>
         )}
 
         {/* Judul & Deskripsi */}
-        <h2 className="text-2xl font-bold text-[#2c3619] tracking-tight mt-2">
+        <h2 
+          className="text-2xl font-bold text-[#2B2420] tracking-tight mt-2"
+          style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}
+        >
           {getTitle()}
         </h2>
         
-        <p className="text-gray-500 mt-3 text-sm sm:text-base leading-relaxed">
+        <p className="text-[#8A817A] font-medium mt-3 text-sm sm:text-base leading-relaxed">
           {description}
         </p>
 
         {/* Tombol Kembali ke Dashboard */}
         <Link
           to="/"
-          className="inline-flex items-center justify-center gap-2 mt-8 bg-[#879b54] hover:bg-[#738645] text-white font-medium px-6 py-3 rounded-xl shadow-sm shadow-[#879b54]/30 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#879b54] transition-all duration-200 active:scale-[0.98]"
+          className="inline-flex items-center justify-center gap-2 mt-8 bg-[#79553D] hover:bg-[#614330] text-white font-bold px-6 py-3 rounded-xl shadow-md shadow-[#79553D]/20 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#79553D] transition-all duration-200 active:scale-[0.98]"
         >
           <FiHome className="text-lg" />
           Back to Dashboard

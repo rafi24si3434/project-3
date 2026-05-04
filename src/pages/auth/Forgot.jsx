@@ -2,14 +2,17 @@ import { Link } from "react-router-dom";
 
 export default function Forgot() {
   return (
-    <div className="w-full space-y-8">
+    <div className="w-full space-y-8 animate-in fade-in zoom-in-95 duration-300">
       
-      {/* Header Form (Tanpa Foto/Logo) */}
-      <div className="text-center sm:text-left">
-        <h2 className="text-3xl font-bold tracking-tight text-[#2c3619]">
+      {/* Header Form */}
+      <div className="text-center">
+        <h2 
+          className="text-2xl sm:text-3xl font-bold tracking-tight text-[#2B2420]"
+          style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}
+        >
           Forgot Password?
         </h2>
-        <p className="mt-2 text-sm text-gray-500 leading-relaxed">
+        <p className="mt-2 text-sm text-[#8A817A] font-medium leading-relaxed">
           No worries! Enter your email address below and we'll send you a link to reset your password.
         </p>
       </div>
@@ -21,7 +24,7 @@ export default function Forgot() {
         <div>
           <label
             htmlFor="email"
-            className="block text-sm font-medium text-gray-700 mb-2"
+            className="block text-sm font-semibold text-[#2B2420] mb-1.5"
           >
             Email address
           </label>
@@ -29,7 +32,7 @@ export default function Forgot() {
             type="email"
             id="email"
             required
-            className="appearance-none block w-full px-4 py-3.5 border border-gray-200 rounded-xl shadow-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#879b54] focus:border-transparent transition-all duration-200 bg-gray-50/50 focus:bg-white"
+            className="appearance-none block w-full px-4 py-3 border border-[#E8E2DD] rounded-xl shadow-sm text-[#2B2420] placeholder-[#8A817A] focus:outline-none focus:ring-2 focus:ring-[#79553D]/30 focus:border-[#79553D] transition-all duration-200 bg-[#FAFAFA] focus:bg-white sm:text-sm"
             placeholder="you@example.com"
           />
         </div>
@@ -38,7 +41,7 @@ export default function Forgot() {
         <div className="pt-2">
           <button
             type="submit"
-            className="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-sm text-base font-semibold text-white bg-[#879b54] hover:bg-[#738645] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#879b54] transition-all duration-200 active:scale-[0.98]"
+            className="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-md shadow-[#79553D]/20 text-sm font-bold text-white bg-[#79553D] hover:bg-[#614330] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#79553D] transition-all duration-200 active:scale-[0.98]"
           >
             Send Reset Link
           </button>
@@ -46,11 +49,11 @@ export default function Forgot() {
       </form>
 
       {/* Footer Text */}
-      <div className="text-center text-sm text-gray-600 mt-8">
+      <div className="text-center text-sm text-[#8A817A] font-medium mt-8">
         Remember your password?{" "}
         <Link 
           to="/login" 
-          className="font-semibold text-[#879b54] hover:text-[#5c6b3e] transition-colors"
+          className="font-bold text-[#A67C52] hover:text-[#79553D] transition-colors"
         >
           Back to login
         </Link>

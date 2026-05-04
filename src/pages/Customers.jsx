@@ -15,12 +15,13 @@ const ITEMS_PER_PAGE = 5;
 // LOYALTY BADGE COMPONENT
 // =========================================
 function LoyaltyBadge({ loyalty }) {
+  // Palet earthy untuk masing-masing tier
   const styles =
     loyalty === "Gold"
-      ? "bg-amber-50 text-amber-700 border-amber-200/60"
+      ? "bg-[#FDF6E3] text-[#967132] border-[#E5D5B5]"
       : loyalty === "Silver"
-      ? "bg-slate-50 text-slate-700 border-slate-200"
-      : "bg-orange-50 text-orange-700 border-orange-200/60";
+      ? "bg-[#F5F5F5] text-[#6E6A67] border-[#E0DEDC]"
+      : "bg-[#FAF0E6] text-[#8C5E3C] border-[#E3D1C1]";
 
   return (
     <span className={`px-2.5 py-1 rounded-md text-xs font-semibold border ${styles} shadow-sm`}>
@@ -34,18 +35,18 @@ function LoyaltyBadge({ loyalty }) {
 // =========================================
 function TableRow({ id, name, email, phone, loyalty }) {
   return (
-    <tr className="border-b border-gray-50 hover:bg-gray-50/80 transition-colors group">
-      <td className="px-6 py-4 text-sm text-gray-500 font-medium">
+    <tr className="border-b border-[#E8E2DD] hover:bg-[#FAFAFA] transition-colors group">
+      <td className="px-6 py-4 text-sm text-[#8A817A] font-medium">
         #{String(id).padStart(3, "0")}
       </td>
 
       <td className="px-6 py-4">
-        <div className="text-sm font-semibold text-gray-800">{name}</div>
+        <div className="text-sm font-semibold text-[#2B2420]">{name}</div>
       </td>
 
-      <td className="px-6 py-4 text-sm text-gray-500">{email}</td>
+      <td className="px-6 py-4 text-sm text-[#8A817A]">{email}</td>
 
-      <td className="px-6 py-4 text-sm text-gray-500">{phone}</td>
+      <td className="px-6 py-4 text-sm text-[#8A817A]">{phone}</td>
 
       <td className="px-6 py-4">
         <LoyaltyBadge loyalty={loyalty} />
@@ -55,13 +56,13 @@ function TableRow({ id, name, email, phone, loyalty }) {
         <div className="flex items-center gap-2 opacity-70 group-hover:opacity-100 transition-opacity">
           <button 
             title="View Details"
-            className="p-2 text-gray-400 hover:text-[#879b54] hover:bg-[#879b54]/10 rounded-lg transition-all"
+            className="p-2 text-[#8A817A] hover:text-[#79553D] hover:bg-[#79553D]/10 rounded-lg transition-all"
           >
             <FiEye className="text-lg" />
           </button>
           <button 
             title="Delete Customer"
-            className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all"
+            className="p-2 text-[#8A817A] hover:text-[#B85C5C] hover:bg-[#B85C5C]/10 rounded-lg transition-all"
           >
             <FiTrash2 className="text-lg" />
           </button>
@@ -99,24 +100,27 @@ export default function Customers() {
   const currentData = filtered.slice(start, start + ITEMS_PER_PAGE);
 
   return (
-    <div className="p-6 md:p-8 max-w-7xl mx-auto">
+    <div className="p-6 md:p-8 max-w-7xl mx-auto font-sans">
 
       {/* =========================================
           HEADER SECTION
           ========================================= */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-[#2c3619] tracking-tight">
+          <h1 
+            className="text-3xl font-bold text-[#2B2420] tracking-tight"
+            style={{ fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" }}
+          >
             Customers
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
-            Manage your loyal BloomBites customers and their tiers.
+          <p className="text-sm text-[#8A817A] mt-2 font-medium">
+            Manage your loyal TimberCraft customers and their tiers.
           </p>
         </div>
 
         <button
           onClick={() => navigate("/customers/add")}
-          className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#879b54] hover:bg-[#738645] text-white px-5 py-2.5 rounded-xl shadow-sm shadow-[#879b54]/30 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#879b54] transition-all duration-200 active:scale-[0.98] font-medium text-sm"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#79553D] hover:bg-[#614330] text-white px-5 py-2.5 rounded-xl shadow-sm shadow-[#79553D]/25 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#79553D] transition-all duration-200 active:scale-[0.98] font-semibold text-sm"
         >
           <FiUserPlus className="text-base" /> Add Customer
         </button>
@@ -128,7 +132,7 @@ export default function Customers() {
       <div className="flex items-center justify-between mb-6">
         <div className="relative w-full sm:w-80">
           <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-            <FiSearch className="text-gray-400 text-lg" />
+            <FiSearch className="text-[#8A817A] text-lg" />
           </div>
           <input
             type="text"
@@ -138,7 +142,7 @@ export default function Customers() {
               setSearch(e.target.value);
               setCurrentPage(1);
             }}
-            className="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm text-gray-800 placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#879b54]/30 focus:border-[#879b54] transition-all duration-200 shadow-sm"
+            className="w-full pl-10 pr-4 py-2.5 bg-white border border-[#E8E2DD] rounded-xl text-sm text-[#2B2420] placeholder-[#8A817A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#79553D]/30 focus:border-[#79553D] transition-all duration-200 shadow-sm shadow-[#2B2420]/5"
           />
         </div>
       </div>
@@ -146,10 +150,10 @@ export default function Customers() {
       {/* =========================================
           DATA TABLE
           ========================================= */}
-      <div className="bg-white rounded-[1.5rem] shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-[1.5rem] shadow-sm border border-[#E8E2DD] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
-            <thead className="bg-gray-50/50 border-b border-gray-100 text-gray-500 text-xs uppercase tracking-wider font-semibold">
+            <thead className="bg-[#FAFAFA] border-b border-[#E8E2DD] text-[#8A817A] text-xs uppercase tracking-wider font-bold">
               <tr>
                 <th className="px-6 py-4">ID</th>
                 <th className="px-6 py-4">Customer Name</th>
@@ -168,9 +172,9 @@ export default function Customers() {
               {currentData.length === 0 && (
                 <tr>
                   <td colSpan="6" className="text-center py-12">
-                    <div className="flex flex-col items-center justify-center text-gray-400">
-                      <FiSearch className="text-4xl mb-3 opacity-20" />
-                      <p className="text-sm font-medium">No customers found</p>
+                    <div className="flex flex-col items-center justify-center text-[#8A817A]">
+                      <FiSearch className="text-4xl mb-3 opacity-30" />
+                      <p className="text-sm font-semibold">No customers found</p>
                       <p className="text-xs mt-1">Try adjusting your search keyword</p>
                     </div>
                   </td>
@@ -184,32 +188,32 @@ export default function Customers() {
             PAGINATION
             ========================================= */}
         {filtered.length > 0 && (
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 px-6 py-4 border-t border-gray-100 bg-gray-50/30">
-            <p className="text-sm text-gray-500 font-medium">
-              Showing <span className="text-gray-800">{start + 1}</span> to{" "}
-              <span className="text-gray-800">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 px-6 py-4 border-t border-[#E8E2DD] bg-[#FAFAFA]/50">
+            <p className="text-sm text-[#8A817A] font-medium">
+              Showing <span className="text-[#2B2420] font-semibold">{start + 1}</span> to{" "}
+              <span className="text-[#2B2420] font-semibold">
                 {Math.min(start + ITEMS_PER_PAGE, filtered.length)}
               </span>{" "}
-              of <span className="text-gray-800">{filtered.length}</span> entries
+              of <span className="text-[#2B2420] font-semibold">{filtered.length}</span> entries
             </p>
 
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setCurrentPage((p) => p - 1)}
                 disabled={currentPage === 1}
-                className="p-2 border border-gray-200 bg-white rounded-lg text-gray-600 hover:bg-gray-50 hover:text-[#879b54] disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                className="p-2 border border-[#E8E2DD] bg-white rounded-lg text-[#8A817A] hover:bg-[#F5F5F5] hover:text-[#79553D] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
               >
                 <FiChevronLeft className="text-lg" />
               </button>
               
-              <div className="text-sm font-semibold px-2 text-gray-700">
-                {currentPage} <span className="text-gray-400 font-normal">/ {totalPages}</span>
+              <div className="text-sm font-semibold px-2 text-[#2B2420]">
+                {currentPage} <span className="text-[#8A817A] font-normal">/ {totalPages}</span>
               </div>
 
               <button
                 onClick={() => setCurrentPage((p) => p + 1)}
                 disabled={currentPage === totalPages}
-                className="p-2 border border-gray-200 bg-white rounded-lg text-gray-600 hover:bg-gray-50 hover:text-[#879b54] disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                className="p-2 border border-[#E8E2DD] bg-white rounded-lg text-[#8A817A] hover:bg-[#F5F5F5] hover:text-[#79553D] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
               >
                 <FiChevronRight className="text-lg" />
               </button>

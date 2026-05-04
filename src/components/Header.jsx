@@ -1,33 +1,57 @@
 import { useState } from "react";
 
+// Palet warna baru: Warm Minimalist (Furniture Theme)
 const C = {
-  bloom:   "#879b54",
-  dark:    "#6a7a40",
-  deeper:  "#4e5b2e",
-  light:   "#a8bc72",
-  pale:    "#f0f4e4",
-  mist:    "#e4eccc",
-  cream:   "#faf8f3",
-  ink:     "#2a2e1e",
-  soft:    "#5a6040",
-  faint:   "#8a9170",
+  primary: "#79553D",    // Rich Walnut / Wood tone
+  primaryBg: "#F5ECE5",  // Soft warm beige
+  bg: "#FAFAFA",         // Off-white minimal background
+  surface: "#EFEBE7",    // Muted beige for inputs/hover
+  border: "#E8E2DD",     // Warm border
+  textDark: "#2B2420",   // Deep charcoal brown
+  textMuted: "#8A817A",  // Muted earthy gray
+  alert: "#B85C5C",      // Muted terracotta red for notifications
+  successBg: "#E6ECE5",  // Soft sage green
+  successText: "#4A6B46",// Deep sage
+  successDot: "#62825E", // Muted green dot
 };
 
-const FlowerIcon = () => (
-  <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
-    <path d="M12 3C8 3 5 6.5 5 10c0 2.5 1.5 4.5 3.5 5.5S12 21 12 21s1.5-3 3.5-5.5S19 12.5 19 10c0-3.5-3-7-7-7z"/>
-    <line x1="12" y1="10" x2="12" y2="21"/>
+// Logo disesuaikan dengan tema furnitur minimalis
+const FurnitureLogo = () => (
+  <svg width="20" height="20" fill="none" stroke={C.primary} strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M5 10v6"/>
+    <path d="M19 10v6"/>
+    <rect x="5" y="16" width="14" height="3" rx="1"/>
+    <path d="M7 10V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4"/>
   </svg>
 );
 
-function IconBtn({ children, title }) {
+function IconBtn({ children, title, isActive }) {
   return (
     <button
       title={title}
-      className="relative w-[38px] h-[38px] flex items-center justify-center rounded-[10px] border transition-all duration-200 cursor-pointer"
-      style={{ border: "1px solid transparent", background: "transparent", color: C.faint }}
-      onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(135,155,84,0.3)"; e.currentTarget.style.background = C.pale; e.currentTarget.style.color = C.dark; }}
-      onMouseLeave={e => { e.currentTarget.style.borderColor = "transparent"; e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = C.faint; }}
+      style={{
+        width: 40, height: 40,
+        display: "flex", alignItems: "center", justifyContent: "center",
+        borderRadius: "50%",
+        border: "none",
+        background: isActive ? C.primaryBg : "transparent",
+        color: isActive ? C.primary : C.textMuted,
+        cursor: "pointer",
+        transition: "all 0.2s ease",
+        position: "relative",
+      }}
+      onMouseEnter={e => {
+        if (!isActive) {
+          e.currentTarget.style.background = C.surface;
+          e.currentTarget.style.color = C.textDark;
+        }
+      }}
+      onMouseLeave={e => {
+        if (!isActive) {
+          e.currentTarget.style.background = "transparent";
+          e.currentTarget.style.color = C.textMuted;
+        }
+      }}
     >
       {children}
     </button>
@@ -38,122 +62,184 @@ export default function Header() {
   const [rot, setRot] = useState(0);
 
   return (
-    <header
-      className="relative flex items-center justify-between px-7 h-[70px] gap-5 sticky top-0 z-50"
-      style={{ background: C.cream, borderBottom: `1px solid rgba(135,155,84,0.2)` }}
-    >
-      {/* Bottom accent */}
-      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#879b54] via-[#879b54]/30 to-transparent" />
-
+    <header style={{
+      position: "relative",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      padding: "0 24px",
+      height: 72,
+      gap: 24,
+      background: C.bg,
+      boxShadow: "0 1px 3px 0 rgba(0, 0, 0, 0.03)", // Bayangan lebih soft
+      borderBottom: `1px solid ${C.border}`,
+      fontFamily: "'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif",
+    }}>
+      
       {/* ── Brand ── */}
-      <div className="flex items-center gap-3 flex-shrink-0">
-        <div className="w-9 h-9 rounded-[11px] flex items-center justify-center relative overflow-hidden" style={{ background: C.bloom }}>
-          <div className="absolute inset-0 bg-white/10" />
-          <FlowerIcon />
+      <div style={{ display: "flex", alignItems: "center", gap: 12, flexShrink: 0 }}>
+        <div style={{
+          width: 40, height: 40, borderRadius: 12,
+          background: C.primaryBg,
+          display: "flex", alignItems: "center", justifyContent: "center",
+        }}>
+          <FurnitureLogo />
         </div>
-        <div>
-          <p className="font-['Playfair_Display'] font-semibold text-[21px] leading-none tracking-[-0.01em]" style={{ color: C.deeper }}>
-            Bloom<em className="not-italic font-['Playfair_Display'] italic font-medium" style={{ color: C.bloom }}>Bites</em>
-          </p>
-          <p className="text-[10px] font-medium uppercase tracking-[0.1em] mt-0.5" style={{ color: C.faint }}>
-            Admin Panel
-          </p>
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
+          <h1 style={{
+            margin: 0, fontWeight: 700, fontSize: 18, lineHeight: 1.2,
+            letterSpacing: "-0.02em", color: C.textDark,
+            fontFamily: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif" // Gaya elegan serif
+          }}>
+            TimberCraft<span style={{ color: C.primary }}>.</span>
+          </h1>
+          <span style={{
+            fontSize: 11, fontWeight: 500,
+            color: C.textMuted, marginTop: 2,
+            textTransform: "uppercase", letterSpacing: "0.05em"
+          }}>
+            Workspace
+          </span>
         </div>
       </div>
 
-      {/* ── Search ── */}
-      <div className="relative flex-1 max-w-[420px] group">
-        <svg
-          className="absolute left-3.5 top-1/2 -translate-y-1/2 w-[14px] h-[14px] pointer-events-none transition-colors duration-200"
-          style={{ color: C.faint }}
-          fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"
-        >
-          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      {/* ── Search (Earthy Minimalist) ── */}
+      <div style={{ position: "relative", flex: 1, maxWidth: 480 }}>
+        <svg style={{
+          position: "absolute", left: 16, top: "50%", transform: "translateY(-50%)",
+          width: 16, height: 16, color: C.textMuted, pointerEvents: "none",
+        }} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <input
           type="text"
-          placeholder="Search menu, orders, ingredients…"
-          className="w-full h-10 pl-[38px] pr-[76px] rounded-[10px] text-[13px] outline-none transition-all duration-200"
-          style={{ background: "#fff", border: "1px solid rgba(135,155,84,0.25)", color: C.ink, fontFamily: "inherit" }}
-          onFocus={e => { e.target.style.borderColor = C.bloom; e.target.style.boxShadow = "0 0 0 3px rgba(135,155,84,0.1)"; }}
-          onBlur={e => { e.target.style.borderColor = "rgba(135,155,84,0.25)"; e.target.style.boxShadow = "none"; }}
+          placeholder="Search products or orders..."
+          style={{
+            width: "100%", height: 44,
+            paddingLeft: 42, paddingRight: 60,
+            borderRadius: 999,
+            background: C.surface,
+            border: `1px solid transparent`,
+            color: C.textDark,
+            fontSize: 14,
+            outline: "none",
+            transition: "all 0.2s",
+          }}
+          onFocus={e => {
+            e.target.style.background = C.bg;
+            e.target.style.borderColor = C.primary;
+            e.target.style.boxShadow = `0 0 0 3px ${C.primaryBg}`;
+          }}
+          onBlur={e => {
+            e.target.style.background = C.surface;
+            e.target.style.borderColor = "transparent";
+            e.target.style.boxShadow = "none";
+          }}
         />
-        <div className="absolute right-2.5 top-1/2 -translate-y-1/2 hidden md:flex gap-1">
-          {["⌘","K"].map(k => (
-            <span key={k} className="px-1.5 py-0.5 rounded-[5px] text-[10px] font-semibold" style={{ background: C.pale, border: "1px solid rgba(135,155,84,0.3)", color: C.dark }}>
-              {k}
-            </span>
-          ))}
+        <div style={{
+          position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)",
+          display: "flex", gap: 4,
+        }}>
+          <span style={{
+            padding: "2px 8px", borderRadius: 12,
+            fontSize: 11, fontWeight: 600,
+            background: C.bg,
+            border: `1px solid ${C.border}`,
+            color: C.textMuted,
+          }}>⌘K</span>
         </div>
       </div>
 
-      {/* ── Right ── */}
-      <div className="flex items-center gap-1.5">
+      {/* ── Right Section ── */}
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
 
-        {/* Live badge */}
-        <div className="hidden sm:flex items-center gap-1.5 px-3 py-[5px] rounded-full text-[11px] font-semibold mr-1" style={{ background: C.pale, border: "1px solid rgba(135,155,84,0.3)", color: C.deeper }}>
-          <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: C.bloom }} />
-          Live
+        {/* Status Badge (Soft Sage Green) */}
+        <div style={{
+          display: "flex", alignItems: "center", gap: 6,
+          padding: "6px 12px", borderRadius: 999,
+          background: C.successBg, color: C.successText,
+          fontSize: 12, fontWeight: 600,
+          marginRight: 8,
+        }}>
+          <span style={{
+            width: 6, height: 6, borderRadius: "50%",
+            background: C.successDot,
+            animation: "pulse 2.5s infinite",
+          }} />
+          System Normal
         </div>
 
+        {/* Icons */}
         <IconBtn title="Analytics">
-          <svg className="w-[17px] h-[17px]" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 24 24">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
           </svg>
         </IconBtn>
 
-        {/* Settings */}
-        <button
-          title="Settings"
-          className="relative w-[38px] h-[38px] flex items-center justify-center rounded-[10px] transition-all duration-200"
-          style={{ border: "1px solid transparent", background: "transparent", color: C.faint, cursor: "pointer" }}
-          onMouseEnter={e => { setRot(r => r + 90); e.currentTarget.style.borderColor = "rgba(135,155,84,0.3)"; e.currentTarget.style.background = C.pale; e.currentTarget.style.color = C.dark; }}
-          onMouseLeave={e => { e.currentTarget.style.borderColor = "transparent"; e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = C.faint; }}
-        >
-          <svg style={{ transform: `rotate(${rot}deg)`, transition: "transform 0.4s", width: 17, height: 17 }} fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-          </svg>
-        </button>
+        {/* Settings with rotation state */}
+        <div onClick={() => setRot(r => r + 45)}>
+          <IconBtn title="Settings">
+            <svg style={{ transform: `rotate(${rot}deg)`, transition: "transform 0.3s ease", width: 20, height: 20 }}
+              fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </IconBtn>
+        </div>
 
-        {/* Notifications */}
         <IconBtn title="Notifications">
-          <svg className="w-[17px] h-[17px]" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 24 24">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
           </svg>
-          <span className="absolute top-2 right-2 w-[7px] h-[7px] rounded-full bg-red-400" style={{ border: `1.5px solid ${C.cream}` }} />
+          <span style={{
+            position: "absolute", top: 10, right: 10,
+            width: 8, height: 8, borderRadius: "50%",
+            background: C.alert,
+            border: `2px solid ${C.bg}`,
+          }} />
         </IconBtn>
 
-        {/* Divider */}
-        <div className="hidden md:block w-px h-6 mx-2" style={{ background: "rgba(135,155,84,0.2)" }} />
+        <div style={{ width: 1, height: 28, background: C.border, margin: "0 8px" }} />
 
-        {/* Profile */}
+        {/* ── Profile ── */}
         <button
-          className="hidden md:flex items-center gap-2.5 p-[5px] pr-3 rounded-xl transition-all duration-200 select-none"
-          style={{ border: "1px solid transparent", background: "transparent", cursor: "pointer" }}
-          onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(135,155,84,0.3)"; e.currentTarget.style.background = C.pale; }}
-          onMouseLeave={e => { e.currentTarget.style.borderColor = "transparent"; e.currentTarget.style.background = "transparent"; }}
+          style={{
+            display: "flex", alignItems: "center", gap: 10,
+            padding: "4px 12px 4px 4px",
+            borderRadius: 999,
+            border: `1px solid transparent`,
+            background: "transparent",
+            cursor: "pointer",
+            transition: "all 0.2s",
+          }}
+          onMouseEnter={e => {
+            e.currentTarget.style.background = C.surface;
+          }}
+          onMouseLeave={e => {
+            e.currentTarget.style.background = "transparent";
+          }}
         >
-          <div className="w-9 h-9 rounded-[10px] flex items-center justify-center text-[12px] font-semibold text-white flex-shrink-0 relative" style={{ background: C.bloom }}>
-            MR
-            <div className="absolute inset-0 rounded-[10px] border border-white/25" />
+          <div style={{
+            width: 36, height: 36, borderRadius: "50%",
+            background: C.primary,
+            display: "flex", alignItems: "center", justifyContent: "center",
+            fontSize: 13, fontWeight: 700, color: C.bg,
+            flexShrink: 0,
+          }}>
+            AR
           </div>
-          <div className="flex flex-col items-start">
-            <span className="text-[10px] font-medium uppercase tracking-[0.08em] leading-none mb-0.5" style={{ color: C.faint }}>Admin</span>
-            <span className="text-[13.5px] font-semibold leading-tight" style={{ color: C.ink }}>Muhammad Rafi</span>
+          <div style={{ textAlign: "left", display: "flex", flexDirection: "column" }}>
+            <span style={{ fontSize: 13, fontWeight: 600, color: C.textDark, lineHeight: 1.2 }}>Ahmad Reza</span>
+            <span style={{ fontSize: 11, fontWeight: 500, color: C.textMuted, marginTop: 2 }}>Store Manager</span>
           </div>
-          <svg className="w-3.5 h-3.5 ml-1" fill="none" stroke={C.faint} strokeWidth="2" viewBox="0 0 24 24">
-            <polyline points="6 9 12 15 18 9"/>
+          <svg style={{ marginLeft: 4 }} width="14" height="14" fill="none" stroke={C.textMuted} strokeWidth="2" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
-        </button>
-
-        {/* Mobile avatar only */}
-        <button className="md:hidden w-9 h-9 rounded-[10px] flex items-center justify-center text-[12px] font-semibold text-white" style={{ background: C.bloom }}>
-          MR
         </button>
 
       </div>
+
+      <style>{`@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }`}</style>
     </header>
   );
 }
